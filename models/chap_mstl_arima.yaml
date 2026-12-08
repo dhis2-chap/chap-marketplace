@@ -81,3 +81,12 @@ configurations:
     config:
       prediction_periods: 12
       additional_continuous_covariates: []
+  weekly_missing_as_zero:
+    description: >-
+      Weekly DHIS2 data where a missing week means zero reported cases: the
+      weekly configuration with treat_missing_as_zero set, so missing weeks
+      are read as zero instead of being dropped.
+    config:
+      prediction_periods: 12
+      treat_missing_as_zero: true
+      additional_continuous_covariates: []
