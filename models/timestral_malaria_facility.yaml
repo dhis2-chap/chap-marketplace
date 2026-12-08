@@ -38,14 +38,6 @@ license:
     consolidated monthly revenue exceeds USD 20 million; they need a
     commercial license from Mistral AI.
 
-source: false
-  restrictions: >-
-    The code is MIT, but the fine-tuned weights in the image are not open
-    source: they derive from Mistral AI's Timestral-5M and are under Mistral AI's Modified
-    MIT license, which grants no rights to companies whose
-    consolidated monthly revenue exceeds USD 20 million; they need a
-    commercial license from Mistral AI.
-
 source:
   repository: https://github.com/knutdrand/timestral_malaria_facility
   image: ghcr.io/knutdrand/timestral_malaria_facility
