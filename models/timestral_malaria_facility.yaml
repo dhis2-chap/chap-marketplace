@@ -1,0 +1,86 @@
+schema_version: 2
+
+id: timestral_malaria_facility
+service_id: timestral-malaria-facility
+display_name: Timestral Malaria Facility
+kind: model
+
+# The author's own chapkit AssessedStatus, copied from the service — not a
+# marketplace verdict. red = highly experimental prototype, not validated.
+# See models/README.md for the full scale.
+assessed_status: red
+
+summary: >-
+  Mistral AI's Timestral-5M time-series foundation model, fine-tuned on
+  simulated data only to forecast weekly malaria cases at health facilities.
+  Nothing is fitted to the data and no weather or population is needed: each
+  location is forecast from its last 256 weeks of cases, the total of the
+  other locations with the same parent, and the time of the year. A missing
+  count is read as zero, and a forecast is capped at 10x the location's
+  highest count in the history.
+
+developed_for: >-
+  Weekly malaria cases at health facilities and their districts, 12 weeks
+  ahead. Fine-tuned on simulated facility data; scored on one real weekly
+  facility dataset, where it beat zero-shot Timestral-5M. Not yet evaluated
+  through chap eval.
+
+license:
+  code: MIT
+  weights:
+    name: Mistral AI Modified MIT License
+    url: https://github.com/knutdrand/timestral_malaria_facility/blob/53192fe6fb3b08a4e42a34e07145e83b129765d8/weights/LICENSE
+    open_source: false
+  restrictions: >-
+    The code is MIT, but the fine-tuned weights in the image are not open
+    source: they derive from Mistral AI's Timestral-5M and are under Mistral
+    AI's Modified MIT license, which grants no rights to companies whose
+    consolidated monthly revenue exceeds USD 20 million; they need a
+    commercial license from Mistral AI.
+
+source:
+  repository: https://github.com/knutdrand/timestral_malaria_facility
+  image: ghcr.io/knutdrand/timestral_malaria_facility
+  # Python + CPU torch, fine-tuned weights baked into the image. amd64 only.
+  runtime_image: ghcr.io/dhis2-chap/chapkit-py
+
+attribution:
+  author: Knut Rand
+  organization: HISP Centre, University of Oslo
+  original_source: https://huggingface.co/mistralai/Timestral-5M
+
+compatibility:
+  period_types: [weekly]
+  min_prediction_periods: 1
+  max_prediction_periods: 32
+  requires_geo: false
+
+covariates:
+  required: []
+  defaults: []
+  allow_free_additional: false
+
+channels:
+  latest: 0.1.0
+
+versions:
+  - version: 0.1.0
+    commit: 53192fe6fb3b08a4e42a34e07145e83b129765d8
+    image_tag: sha-53192fe
+    image_digest: sha256:e20b14c2d639c6a8ecb6a9027fbab2a3cde1a224dd164ea9cd3d772a9da8f2ce
+    chapkit: ">=2.5.0,<3"
+    status: unverified
+    verified_by: []
+    changelog: >-
+      First listing.
+
+configurations:
+  weekly:
+    description: >-
+      The horizon the model was fine-tuned and scored at: twelve weeks ahead,
+      from case history alone. A location's district is its parent, a column
+      of the data or a property of the geojson features; without it all
+      locations are treated as one district.
+    config:
+      prediction_periods: 12
+      additional_continuous_covariates: []
