@@ -50,9 +50,25 @@ covariates:
 
 channels:
   stable: 0.1.0
-  latest: 0.1.0
+  latest: 0.2.0
 
 versions:
+  - version: 0.2.0
+    commit: 6976a7acd5bc243d4d0748db4955231830ae838f
+    image_tag: sha-6976a7a
+    image_digest: sha256:f70737eec9cfb7503a536e0d608b2d7c76d61f9edbaafa0ee202a0dc228dd1cc
+    chapkit: ">=2.5.0,<3"
+    status: unverified
+    verified_by: []
+    changelog: >-
+      Declares an HPO search space, so Chap 2.9.0 and later can tune the
+      model: learning_rate, context_length, rnn_features, dropout_rate and
+      input_dropout_rate. n_ensemble is held at 1 while tuning, so each trial
+      trains one network and the configuration tuning picks has one member.
+      No change to the model or its defaults.
+    notes: >-
+      The search space suits monthly data; the recommended weekly
+      context_length and learning_rate are outside it.
   - version: 0.1.0
     commit: 89fe6a9c20b8bdbcc8edaaef6a355ccb56106ae2
     image_tag: sha-89fe6a9
