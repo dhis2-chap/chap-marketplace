@@ -26,15 +26,23 @@ developed_for: >-
   through chap eval.
 
 license:
-  code: null
+  code: MIT
   weights:
     name: Mistral AI Modified MIT License
-    url: https://github.com/knutdrand/timestral_malaria_facility/blob/5c94d8ca995cc68b1d7a2981dad7c1658f7bab7b/weights/LICENSE
+    url: https://github.com/knutdrand/timestral_malaria_facility/blob/53192fe6fb3b08a4e42a34e07145e83b129765d8/weights/LICENSE
     open_source: false
   restrictions: >-
-    The repository grants no license for its code. The fine-tuned weights in
-    the image derive from Mistral AI's Timestral-5M and are under Mistral AI's
-    Modified MIT license, which grants no rights to companies whose
+    The code is MIT, but the fine-tuned weights in the image are not open
+    source: they derive from Mistral AI's Timestral-5M and are under Mistral
+    AI's Modified MIT license, which grants no rights to companies whose
+    consolidated monthly revenue exceeds USD 20 million; they need a
+    commercial license from Mistral AI.
+
+source: false
+  restrictions: >-
+    The code is MIT, but the fine-tuned weights in the image are not open
+    source: they derive from Mistral AI's Timestral-5M and are under Mistral AI's Modified
+    MIT license, which grants no rights to companies whose
     consolidated monthly revenue exceeds USD 20 million; they need a
     commercial license from Mistral AI.
 
@@ -58,16 +66,16 @@ compatibility:
 covariates:
   required: []
   defaults: []
-  allow_free_additional: true
+  allow_free_additional: false
 
 channels:
   latest: 0.1.0
 
 versions:
   - version: 0.1.0
-    commit: 5c94d8ca995cc68b1d7a2981dad7c1658f7bab7b
-    image_tag: sha-5c94d8c
-    image_digest: sha256:932ed5007e1461d9a5a105657084358cbf6eb0cf3071ad228021b5e02b4654dc
+    commit: 53192fe6fb3b08a4e42a34e07145e83b129765d8
+    image_tag: sha-53192fe
+    image_digest: sha256:e20b14c2d639c6a8ecb6a9027fbab2a3cde1a224dd164ea9cd3d772a9da8f2ce
     chapkit: ">=2.5.0,<3"
     status: unverified
     verified_by: []
